@@ -1,0 +1,375 @@
+{
+  "model": "one LLM agent model, identical in every arm",
+  "date": "2026-11-04",
+  "base_tokens": {
+    "browser": 3157,
+    "shell": 53496,
+    "mcp": 53496
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "title_en": "Quote",
+      "title_fa": "قیمت لحظه‌ای"
+    },
+    {
+      "id": "T2",
+      "title_en": "Ticks of one day",
+      "title_fa": "ریز معاملات یک روز"
+    },
+    {
+      "id": "T3",
+      "title_en": "Real-person money flow",
+      "title_fa": "پول حقیقی ۳ روز"
+    },
+    {
+      "id": "T4",
+      "title_en": "Buy queues, market-wide",
+      "title_fa": "صف خرید کل بازار"
+    },
+    {
+      "id": "T5",
+      "title_en": "Codal filings",
+      "title_fa": "اطلاعیه‌های کدال"
+    },
+    {
+      "id": "T6",
+      "title_en": "One-year adjusted return",
+      "title_fa": "بازده تعدیل‌شده یک‌ساله"
+    }
+  ],
+  "arms": {
+    "browser": {
+      "label_en": "Browser-only agent (page fetch)",
+      "label_fa": "ایجنت فقط‌مرورگر",
+      "runs": {
+        "T1": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 21205,
+          "net_tokens": 18048,
+          "seconds": 59.6,
+          "tool_uses": 8.0,
+          "answered": true,
+          "fields": {
+            "last": true,
+            "close": true,
+            "change_pct": true,
+            "volume": true,
+            "value_rial": true
+          }
+        },
+        "T2": {
+          "n_runs": 1,
+          "score": 0.25,
+          "scores": [
+            0.25
+          ],
+          "tokens": 97301,
+          "net_tokens": 94144,
+          "seconds": 197.8,
+          "tool_uses": 6.0,
+          "answered": true,
+          "fields": {
+            "vwap": false,
+            "trades": true,
+            "largest_trade_volume": false,
+            "largest_trade_time": false
+          }
+        },
+        "T3": {
+          "n_runs": 1,
+          "score": 0.0,
+          "scores": [
+            0.0
+          ],
+          "tokens": 84822,
+          "net_tokens": 81665,
+          "seconds": 161.2,
+          "tool_uses": 13.0,
+          "answered": true,
+          "fields": {
+            "total": false,
+            "day_20261103": false,
+            "day_20261102": false,
+            "day_20261101": false
+          }
+        },
+        "T4": {
+          "n_runs": 1,
+          "score": 0.0,
+          "scores": [
+            0.0
+          ],
+          "tokens": 149040,
+          "net_tokens": 145883,
+          "seconds": 197.1,
+          "tool_uses": 12.0,
+          "answered": false,
+          "fields": {
+            "top1": false,
+            "at_least_4_of_5_symbols": false,
+            "order_exact": false
+          }
+        },
+        "T5": {
+          "n_runs": 1,
+          "score": 0.0,
+          "scores": [
+            0.0
+          ],
+          "tokens": 48785,
+          "net_tokens": 45628,
+          "seconds": 87.9,
+          "tool_uses": 5.0,
+          "answered": false,
+          "fields": {
+            "tracing_numbers": false,
+            "titles": false
+          }
+        },
+        "T6": {
+          "n_runs": 1,
+          "score": 0.0,
+          "scores": [
+            0.0
+          ],
+          "tokens": 218110,
+          "net_tokens": 214953,
+          "seconds": 434.9,
+          "tool_uses": 11.0,
+          "answered": true,
+          "fields": {
+            "adjusted_return": false
+          }
+        }
+      }
+    },
+    "shell": {
+      "label_en": "Shell agent (curl/python + web, no MCP)",
+      "label_fa": "ایجنت شل (بدون MCP)",
+      "runs": {
+        "T1": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 59638,
+          "net_tokens": 6142,
+          "seconds": 24.9,
+          "tool_uses": 2.0,
+          "answered": true,
+          "fields": {
+            "last": true,
+            "close": true,
+            "change_pct": true,
+            "volume": true,
+            "value_rial": true
+          }
+        },
+        "T2": {
+          "n_runs": 2,
+          "score": 1.0,
+          "scores": [
+            1.0,
+            1.0
+          ],
+          "tokens": 65448,
+          "net_tokens": 11952,
+          "seconds": 68.0,
+          "tool_uses": 6.0,
+          "answered": true,
+          "fields": {
+            "vwap": true,
+            "trades": true,
+            "largest_trade_volume": true,
+            "largest_trade_time": true
+          }
+        },
+        "T3": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 58808,
+          "net_tokens": 5312,
+          "seconds": 17.7,
+          "tool_uses": 2.0,
+          "answered": true,
+          "fields": {
+            "total": true,
+            "day_20261103": true,
+            "day_20261102": true,
+            "day_20261101": true
+          }
+        },
+        "T4": {
+          "n_runs": 1,
+          "score": 0.667,
+          "scores": [
+            0.667
+          ],
+          "tokens": 97659,
+          "net_tokens": 44163,
+          "seconds": 236.3,
+          "tool_uses": 16.0,
+          "answered": true,
+          "fields": {
+            "top1": true,
+            "at_least_4_of_5_symbols": true,
+            "order_exact": false
+          }
+        },
+        "T5": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 73455,
+          "net_tokens": 19959,
+          "seconds": 67.6,
+          "tool_uses": 5.0,
+          "answered": true,
+          "fields": {
+            "tracing_numbers": true,
+            "titles": true
+          }
+        },
+        "T6": {
+          "n_runs": 2,
+          "score": 1.0,
+          "scores": [
+            1.0,
+            1.0
+          ],
+          "tokens": 68740,
+          "net_tokens": 15244,
+          "seconds": 82.0,
+          "tool_uses": 9.5,
+          "answered": true,
+          "fields": {
+            "adjusted_return": true
+          }
+        }
+      }
+    },
+    "mcp": {
+      "label_en": "Agent + iran-bourse-mcp",
+      "label_fa": "ایجنت + iran-bourse-mcp",
+      "runs": {
+        "T1": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 59746,
+          "net_tokens": 6250,
+          "seconds": 23.2,
+          "tool_uses": 2.0,
+          "answered": true,
+          "fields": {
+            "last": true,
+            "close": true,
+            "change_pct": true,
+            "volume": true,
+            "value_rial": true
+          }
+        },
+        "T2": {
+          "n_runs": 2,
+          "score": 1.0,
+          "scores": [
+            1.0,
+            1.0
+          ],
+          "tokens": 68994,
+          "net_tokens": 15498,
+          "seconds": 55.0,
+          "tool_uses": 3.0,
+          "answered": true,
+          "fields": {
+            "vwap": true,
+            "trades": true,
+            "largest_trade_volume": true,
+            "largest_trade_time": true
+          }
+        },
+        "T3": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 60708,
+          "net_tokens": 7212,
+          "seconds": 16.5,
+          "tool_uses": 1.0,
+          "answered": true,
+          "fields": {
+            "total": true,
+            "day_20261103": true,
+            "day_20261102": true,
+            "day_20261101": true
+          }
+        },
+        "T4": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 72637,
+          "net_tokens": 19141,
+          "seconds": 72.7,
+          "tool_uses": 5.0,
+          "answered": true,
+          "fields": {
+            "top1": true,
+            "at_least_4_of_5_symbols": true,
+            "order_exact": true
+          }
+        },
+        "T5": {
+          "n_runs": 1,
+          "score": 1.0,
+          "scores": [
+            1.0
+          ],
+          "tokens": 60105,
+          "net_tokens": 6609,
+          "seconds": 12.0,
+          "tool_uses": 1.0,
+          "answered": true,
+          "fields": {
+            "tracing_numbers": true,
+            "titles": true
+          }
+        },
+        "T6": {
+          "n_runs": 2,
+          "score": 1.0,
+          "scores": [
+            1.0,
+            1.0
+          ],
+          "tokens": 67855,
+          "net_tokens": 14359,
+          "seconds": 38.5,
+          "tool_uses": 6.0,
+          "answered": true,
+          "fields": {
+            "adjusted_return": true
+          }
+        }
+      }
+    }
+  },
+  "note": "Six tasks, one model, runs per task: 1 (2 for T2 and T6 in the shell and MCP arms). The shell agent used its own knowledge of the exchange's endpoints. On T4 it classified a fixed-price symbol (فولاد3) as an ordinary share, a different but defensible reading of 'ordinary shares'; queue sizes also drift by tens of percent within minutes after the close, so T4 is graded on the ranking only."
+}

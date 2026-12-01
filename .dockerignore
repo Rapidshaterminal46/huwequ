@@ -1,0 +1,13 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+.git
+.github
+.venv
+__pycache__
+*.pyc
+tests
+docs
+benchmarks
+scripts
+dist
+.pytest_cache
+.ruff_cache
